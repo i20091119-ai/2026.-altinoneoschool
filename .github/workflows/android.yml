@@ -27,6 +27,8 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
+          # Gradle 내려받은 것을 저장해 두고 다음 빌드에서 다시 쓴다 → Maven 서버에 덜 묻는다(04 #49)
+          cache: gradle
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
@@ -51,7 +53,14 @@ jobs:
       - name: Build debug APK
         working-directory: android
         # buildNumber 를 versionCode 로 사용 → 기기에서 '업데이트'로 인식됨
-        run: ./gradlew assembleDebug --no-daemon --stacktrace -PbuildNumber=${BUILD_NO}
+        # ⚠ 2026-11-29 main 빌드 실패: Maven Central 이 429(Too Many Requests)로 부품 받기를 잠시 거절했다(04 #49).
+        #   코드 문제가 아니라 받기 문제일 때가 있어 3번까지 시도한다(사이 1분 · 2분 쉼). 코드가 틀렸으면 3번 다 실패한다.
+        run: |
+          for i in 1 2 3; do
+            if ./gradlew assembleDebug --no-daemon --stacktrace -PbuildNumber=${BUILD_NO}; then exit 0; fi
+            if [ "$i" -lt 3 ]; then echo "::warning::빌드 실패($i/3) — $((i * 60))초 쉬고 다시"; sleep $((i * 60)); fi
+          done
+          exit 1
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
