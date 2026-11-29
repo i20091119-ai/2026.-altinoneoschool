@@ -1,7 +1,7 @@
 {
  "made": "2026-11-29",
  "files": {
-  ".github/workflows/android.yml": "d9e27f9f788b5c35f8d1fe79f7a059a2da574dc05fb14d3194e28d7d365cb7b0",
+  ".github/workflows/android.yml": "849a10e905032ee468a49134b9a1dce8ae82607a6d28d2273af9285149e8abae",
   ".github/workflows/pages.yml": "a8a1d65738f654623ad4171b1bb2395eeb5dbdb90bb5b5854cba49174f255301",
   "android/.gitignore": "6428bc2311d94111b8fa1fe86f2fe0906d5ac9083d976f291ff8a36b78987880",
   "android/README.md": "df4427e9ea9b128192ef56d053b20926f75719a34c17919d9b4b7f5db609a8fc",
