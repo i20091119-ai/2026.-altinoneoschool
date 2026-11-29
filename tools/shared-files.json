@@ -1,5 +1,5 @@
 {
- "made": "2026-11-26",
+ "made": "2026-11-29",
  "files": {
   ".github/workflows/android.yml": "d9e27f9f788b5c35f8d1fe79f7a059a2da574dc05fb14d3194e28d7d365cb7b0",
   ".github/workflows/pages.yml": "a8a1d65738f654623ad4171b1bb2395eeb5dbdb90bb5b5854cba49174f255301",
@@ -70,7 +70,7 @@
   "webapp/sounds/charge.wav": "eee1623df3606cb527cbd1495a7a48d0eae78c8d87f3f00d87332dcefbb766be",
   "webapp/sounds/upgrade.wav": "23624d93837ab09dbbe573b70b9c3c165d24198604b1cd13d4ef728b2097dc82",
   "webapp/sounds/win.wav": "c01de49c5bc292edb08829053b48dfe553590e093af5799a7be3c46c75e89d50",
-  "webapp/t00.html": "c7c4ccd24590aa5ed04a44bdbfd5a7de5509b710d9b63922e02988531fe96ae5",
+  "webapp/t00.html": "2e15a849070e4ff03d3051715ebdea14a7318710f414a7c330262790cba2bd56",
   "webapp/tag.html": "e44ee8aee9a7113435fe8694f4377ff955f637fe38ceafa6d43cffec0b69375f"
  }
 }
