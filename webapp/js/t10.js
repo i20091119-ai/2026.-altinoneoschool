@@ -1,7 +1,8 @@
 // t10 스스로 멈추는 차의 비밀 (19–20차시) — 기획서 docs/topics/t10.md
 // ① 사람 센서 놀이(눈·머리·발 역할 + 알티노의 입력→판단→출력 보기) → ② 센서 숫자 관찰(작을수록 가깝다)
-// → ③ 긴급 제동 실험(속도 300·350·400, 앞 센서 220 에서 스스로 정지, 사람이 cm·mm 로 잰 거리 기록)
+// → ③ 긴급 제동 실험(속도 300·500·700, 앞 센서 220 에서 스스로 정지, 사람이 cm·mm 로 잰 거리 기록)
 //   속도 변경: 300·400·500 → 250·300·350 (2026-10-26, 저자 요청) → 300·350·400 (2026-11-27, 수업 속도는 300 이상 — 실측 최저 구동 300)
+//   → 300·500·700 (2026-11-30, 실기에서 600~700 은 넘어야 멈춘 거리 차이가 보임 — 300 은 거의 바로 멈추는 기준)
 'use strict';
 (function () {
   const $ = (id) => document.getElementById(id);
@@ -15,9 +16,9 @@
   });
 
   const FRONT = 220;              // 정면 벽 감지 ir2 — 2026-09-20 파일럿 현장 보정값(03 §2)
-  const SPEEDS = [300, 350, 400];
+  const SPEEDS = [300, 500, 700];
   const MAX_RUN_MS = 8000;        // 속도 300 으로 이만큼 달려도 벽이 없으면 멈춘다(벽을 안 세웠거나 비스듬할 때)
-  const maxRunMs = (s) => Math.round(MAX_RUN_MS * 300 / s);   // 느리면 같은 거리를 가는 데 더 오래 — 가장 느린 300 이 8초
+  const maxRunMs = (s) => Math.round(MAX_RUN_MS * 300 / s);   // 느리면 같은 거리를 가는 데 더 오래 — 가장 느린 300 이 8초, 700 은 약 3.4초
   const DISTS = ['5cm', '10cm', '20cm', '아무것도 없음'];
   const r10 = (v) => Math.round(v / 10) * 10;
 
@@ -102,7 +103,7 @@
   // ── ③ 긴급 제동 실험 ────────────────────────────────────────────
   // brake = { '300': [mm, mm], … }  — 길이는 mm 로 저장하고 cm·mm 로 보여 준다
   let brake = kit.store.get('brake', {}); if (!brake || typeof brake !== 'object') brake = {};
-  Object.keys(brake).forEach(k => { if (!SPEEDS.includes(+k)) delete brake[k]; });   // 예전 속도(250 등) 기록은 버림
+  Object.keys(brake).forEach(k => { if (!SPEEDS.includes(+k)) delete brake[k]; });   // 예전 속도(250·350·400 등) 기록은 버림
   let speed = kit.store.num('speed', SPEEDS[0], SPEEDS[0], SPEEDS[SPEEDS.length - 1]); if (!SPEEDS.includes(speed)) speed = SPEEDS[0];
   let runPhase = 'idle';            // idle | running | measure
   const tries = (s) => Array.isArray(brake[s]) ? brake[s].filter(x => Number.isFinite(x)) : [];
