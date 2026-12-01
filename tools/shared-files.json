@@ -1,5 +1,5 @@
 {
- "made": "2026-11-29",
+ "made": "2026-12-01",
  "files": {
   ".github/workflows/android.yml": "849a10e905032ee468a49134b9a1dce8ae82607a6d28d2273af9285149e8abae",
   ".github/workflows/pages.yml": "a8a1d65738f654623ad4171b1bb2395eeb5dbdb90bb5b5854cba49174f255301",
@@ -37,7 +37,7 @@
   "tests/pages.mjs": "22823ca85a442370084e3bf7464ac5ab7ff7b66d8edc79b4a0854aee2df25275",
   "tests/smoke.mjs": "6f0cd07c87fcccebd346e43863abbc30aea4b5b74223ed9e73727fd7dae063b8",
   "tests/stub.js": "48dfb81678e85141b68f55e66a657b917c754bfd6d4ef03d9672e60e05d68817",
-  "tests/t00.mjs": "f97b15a70f1651fe7f1c7db26cb63c9c380acbaf26b436a632e2154caad2c691",
+  "tests/t00.mjs": "d241b86b54aaa61b377ad5794baebc20479da3832cad61614d7b111746b7b670",
   "tools/check_contribution.mjs": "51b1bbd9708bc15b6e8ce8e9dd428d77c46c491b28d278db89bb3e7e030679be",
   "tools/make_pdf.mjs": "b5d01f347fb53c874e971118f976f7e177f2e4f74c06c183dd88bdbd99df7bbe",
   "tools/make_worksheet_pptx.py": "4d37d3143a87fb5f02d5d5129a80fbd8788cda09f8ddb7a5908694e3e183d5ea",
@@ -61,7 +61,7 @@
   "webapp/js/t00.js": "40adb8e06f16879bba91110fb38878f2e87351f7d2869532a9cd90e1ee8b874e",
   "webapp/js/tag.js": "1fc725df1e58919f2dc50ee95ce702d48becd16f560b09a53f467d6b295d073f",
   "webapp/js/transport.js": "d2a2c2df4ee19756e3a75038919923fe69eede7082e9f652d099ff596c06742f",
-  "webapp/js/ui.js": "1bf472b53263bfcccd9e8e37e48e31186a2d37e83ab75bdc6f442f39dfe8e6e8",
+  "webapp/js/ui.js": "4b955a423297c8ddb941be246edd28a6fedc07a1f0989400953c0fe52aa740d8",
   "webapp/js/update.js": "fe431ec579860922849808b0f27fa9e100101bb4fc80cdf704a6f72c672add6e",
   "webapp/mode1.html": "3d2245af8d2441a0ee434534a0b180e9710e85f8998e52e9dc5616e8e914b13e",
   "webapp/park.html": "d2f0122159854b11235cfef0f4b70d99f1b0e53b8e483a5c082267e6e6dc82ec",
