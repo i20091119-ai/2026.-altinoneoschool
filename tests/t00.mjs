@@ -105,6 +105,17 @@ await p.evaluate(() => localStorage.removeItem('altino.share.signals'));
   await c2.close();
 }
 
+// 연결창 → 짝 해제: 확인창이 연결창 위에 떠서 바로 누를 수 있어야 한다(2026-12-01, 전엔 연결창 밑에 깔림)
+await p.click('#kitStatus'); await p.waitForTimeout(200);
+await p.click('#kitScanUnbind'); await p.waitForTimeout(200);
+ok('짝 해제 확인창이 연결창 위(맨 위)에 뜸', await p.evaluate(() => {
+  const b = document.getElementById('acYes').getBoundingClientRect();
+  const top = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2);
+  return !!top && !!top.closest('#altinoConfirm');
+}));
+await p.click('#acNo'); await p.waitForTimeout(200);
+await p.click('#kitScanClose'); await p.waitForTimeout(200);
+
 // 망가진 저장값 방어 — store.num 이 범위로 자른다
 await p.evaluate((a) => localStorage.setItem(`altino.${a}.speed`, '"-999"'), APP);
 await p.reload(); await p.waitForTimeout(500);

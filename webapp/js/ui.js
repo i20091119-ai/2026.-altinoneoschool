@@ -34,7 +34,7 @@
     ov = document.createElement('div');
     ov.id = 'altinoConfirm';
     ov.style.cssText = 'position:fixed;inset:0;background:rgba(20,20,30,.55);display:none;' +
-      'align-items:center;justify-content:center;z-index:90;font-family:inherit';
+      'align-items:center;justify-content:center;z-index:110;font-family:inherit';   // 110: 연결창(kitScan 100) 위, 알림(120) 아래
     ov.innerHTML =
       '<div id="acBox" style="background:#fff;border-radius:22px;padding:26px 28px;width:min(460px,92vw);' +
         'box-shadow:0 12px 40px rgba(120,90,50,.25);color:#3a3230;text-align:center">' +
