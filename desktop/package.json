@@ -1,0 +1,60 @@
+{
+  "name": "altino-robot-school-pc",
+  "productName": "AltinoRobotSchool",
+  "version": "1.0.0",
+  "description": "알티노 로봇학교 윈도우 PC판 (태블릿 앱과 같은 화면, PC 블루투스로 로봇 연결)",
+  "main": "main.js",
+  "private": true,
+  "author": "altino robot school",
+  "scripts": {
+    "prepare-web": "node prepare.mjs",
+    "start": "node prepare.mjs && electron .",
+    "dist": "node prepare.mjs && electron-builder --win nsis --x64 --publish never",
+    "test": "node prepare.mjs && node test-fake-robot.cjs"
+  },
+  "devDependencies": {
+    "electron": "33.4.11",
+    "electron-builder": "25.1.8",
+    "playwright": "1.56.1"
+  },
+  "build": {
+    "appId": "kr.altino.robotschool",
+    "productName": "AltinoRobotSchool",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload-app.js",
+      "preload-ble.js",
+      "ble.html",
+      "ble.js",
+      "build/icon.png"
+    ],
+    "extraResources": [
+      {
+        "from": "webapp",
+        "to": "webapp"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "artifactName": "altino-pc-v${version}-setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "shortcutName": "알티노 로봇학교",
+      "uninstallDisplayName": "알티노 로봇학교",
+      "runAfterFinish": true
+    }
+  }
+}

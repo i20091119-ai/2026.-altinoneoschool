@@ -10,6 +10,7 @@ on:
     paths:
       - "android/**"
       - "webapp/**"          # APK가 빌드 시 webapp/를 assets로 동기화하므로
+      - "desktop/**"         # PC(윈도우)판 — 같은 webapp 을 감싼 것(아래 windows 작업)
       - ".github/workflows/android.yml"
   workflow_dispatch: {}   # 수동 실행 버튼
 
@@ -88,3 +89,48 @@ jobs:
             --title "알티노 태블릿 앱 v1.0.${RUN}" \
             --notes "$NOTES" \
             --latest
+
+  # ── PC(윈도우)판 설치 파일(.exe) ─────────────────────────────────────
+  # 태블릿 APK 와 같은 webapp/ 화면을 Electron 으로 감싸고, PC 블루투스로 로봇에 붙는다(desktop/).
+  # 번호는 APK 와 같다(1000 + 실행번호) → 같은 릴리스에 exe 를 붙인다. 그래서 APK 작업이 끝난 뒤 돈다.
+  windows:
+    needs: build
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    env:
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"   # 시험 도구용 패키지 — 빌드엔 브라우저가 필요 없다
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Set build number
+        run: echo "BUILD_NO=$((1000 + ${{ github.run_number }}))" >> "$GITHUB_ENV"
+
+      - name: Build Windows installer
+        working-directory: desktop
+        # 받기 실패(npm·Electron 내려받기)에 대비해 APK 와 같이 3번까지 시도
+        run: |
+          npm version "1.0.${BUILD_NO}" --no-git-tag-version --allow-same-version
+          for i in 1 2 3; do
+            if npm install --no-audit --no-fund && npm run dist; then exit 0; fi
+            if [ "$i" -lt 3 ]; then echo "::warning::빌드 실패($i/3) — $((i * 60))초 쉬고 다시"; sleep $((i * 60)); fi
+          done
+          exit 1
+
+      - name: Upload exe artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: altino-pc-v1.0.${{ env.BUILD_NO }}
+          path: desktop/dist/*.exe
+          if-no-files-found: error
+
+      - name: Attach exe to Release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "v1.0.${BUILD_NO}" "desktop/dist/altino-pc-v1.0.${BUILD_NO}-setup.exe" --clobber --repo "${{ github.repository }}"
