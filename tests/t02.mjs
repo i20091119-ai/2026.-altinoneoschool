@@ -76,6 +76,10 @@ ok('달린 시간이 약 3초(300 프레임 27~33개)', moving >= 27 && moving <
 ok('3초 뒤 스스로 정지', (await tail(3)).every(v => v === 0), JSON.stringify(await tail(3)));
 ok('멈춘 뒤 실제 거리를 적는 칸이 나옴', await p.isVisible('#actualBox'));
 await p.click('#aPlus'); await p.click('#saveA'); await p.waitForTimeout(150);
+const dotRows = () => p.evaluate(() => Array.from(window.__txFrames[window.__txFrames.length - 1].slice(10, 19)).join(','));
+const afterSave = await dotRows();
+await p.evaluate(() => window.__altinoKit.dot.number(8)); await p.waitForTimeout(150);
+ok('저장 뒤 로봇 도트에 숫자가 남음(신호 ✓ 가 덮지 않음)', afterSave === await dotRows(), afterSave);
 const exp = await store('altino.t02.exp');
 ok('실제 거리가 저장됨', exp && exp['300'] && exp['300'].a === 8, JSON.stringify(exp));
 ok('다음 속도(350 게임)로 넘어감', (await p.textContent('#speedChips .on')).includes('350'));

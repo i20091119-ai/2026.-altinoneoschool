@@ -77,8 +77,8 @@
       showFace(FACE.sleep);  if (!await r.sleep(700)) return;
       showFace(FACE.half);   if (!await r.sleep(300)) return;
       showFace(FACE.sleep);  if (!await r.sleep(300)) return;   // 한 번 깜빡
+      kit.signal('success');   // 신호가 도트에 ✓ 를 그리므로 먼저 — 그 뒤 뜬 눈이 남는다
       showFace(FACE.open);
-      kit.signal('success');
       if (!await r.sleep(600)) return;                          // 신호음이 끝날 때까지
       woke = true; kit.store.set('woke', true);
     });
@@ -115,7 +115,7 @@
       okText: '네, 정해요',
     })) return;
     kit.team.set(pick);
-    showFace(FACE.open); kit.dot.icon('heart'); kit.signal('success');
+    kit.signal('success'); showFace(FACE.open); kit.dot.icon('heart');   // 신호(✓)를 먼저, 하트가 남게
     renderName(); renderObs();
   };
   function renderName() {
@@ -171,7 +171,7 @@
   function renderObs() {
     document.querySelectorAll('#cando button').forEach(b => {
       const s = SKILLS.find(x => x.id === b.dataset.id);
-      const can = s.can && canMove(), lock = !s.can && found.includes(s.id);
+      const can = !!(s.can && canMove()), lock = !s.can && found.includes(s.id);
       b.classList.toggle('can', can); b.classList.toggle('locked', lock);
       b.innerHTML = `<span class="m">${s.m}</span><b>${s.name}</b><small>${
         s.can ? (can ? '✓ 할 수 있어요' : '움직여 보면 알아요') : (lock ? '🔒 ' + s.lessons + '에 배워요' : '눌러서 시켜 봐요')}</small>`;
@@ -214,7 +214,7 @@
     }
     enrolled = true; kit.store.set('enrolled', true);
     $('pledge').classList.add('hidden');
-    showFace(FACE.smile); kit.signal('success');
+    kit.signal('success'); showFace(FACE.smile);   // 신호(✓)를 먼저, 웃는 얼굴이 남게
     kit.toast(`🎉 ${kit.josa(team, '이가')} 로봇학교에 입학했어요!`, 2600);
     renderObs();
   };
