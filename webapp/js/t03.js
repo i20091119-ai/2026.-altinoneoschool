@@ -231,8 +231,10 @@
     if (!kit.running) $('playMsg').textContent = '순서와 시간을 바꿔 보세요.';
   }
   $('play').onclick = () => {
-    const list = anim.frames.map(frameBytes).filter(Boolean);
-    if (list.length < 2) { kit.toast('얼굴을 두 장 이상 골라요'); return; }
+    const picked = anim.frames.map(frameBytes).filter(Boolean);
+    const list = picked.filter(b => lit(b) > 0);              // 빈 얼굴은 건너뜀(끼면 깜빡이는 것처럼 보임)
+    if (list.length < 2) { kit.toast(picked.length > list.length ? '빈 얼굴은 건너뛰어요 — 그림이 있는 얼굴을 두 장 이상 골라요' : '얼굴을 두 장 이상 골라요'); return; }
+    if (list.length < picked.length) kit.toast('빈 얼굴은 건너뛰고 움직여요');
     const ok = kit.run(async (r) => {
       $('playMsg').textContent = '움직이는 중… (3번 되풀이)';
       for (let k = 0; k < 3; k++) for (const b of list) { show(b); if (!await r.sleep(anim.ms)) return; }

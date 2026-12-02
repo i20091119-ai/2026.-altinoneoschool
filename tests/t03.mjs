@@ -111,6 +111,15 @@ ok('표정 놀이 내내 바퀴는 0', await p.evaluate(() => window.__tx.every(
 await p.locator('#frames select').nth(1).selectOption('none'); await p.locator('#frames select').nth(2).selectOption('none'); await p.waitForTimeout(100);
 await p.click('#play'); await p.waitForTimeout(200);
 ok('얼굴이 한 장뿐이면 시작하지 않음', await p.isVisible('#play'));
+await step(1); await p.click('#clear1'); await step(4); await p.waitForTimeout(100);
+await p.locator('#frames select').nth(1).selectOption('g1'); await p.locator('#frames select').nth(2).selectOption({ index: 2 }); await p.waitForTimeout(100);
+await p.click('#play'); await p.waitForTimeout(150);
+await p.evaluate(() => { window.__txFrames.length = 0; });   // 재생 시작 뒤 보낸 프레임만 본다
+await p.waitForTimeout(1500);
+ok('빈 얼굴(① 그림판 비어 있음)은 건너뛰고 움직임', await p.evaluate(() => window.__txFrames.length > 0 && window.__txFrames.every(f => f.slice(11, 19).some(v => v !== 0))),
+  await p.evaluate(() => window.__txFrames.length + ' ' + [...new Set(window.__txFrames.map(f => Array.from(f.slice(10, 19)).join(',')))].join(' / ') + ' ' + document.getElementById('playMsg').textContent));
+await p.click('#stopPlay'); await p.waitForTimeout(300);
+await step(1); await p.locator('#grid1 button').nth(9).click(); await step(4); await p.waitForTimeout(150);   // 칸 줄이기용 한 칸
 
 // ── ④ 칸 줄이기 ─────────────────────────────────────────────────
 await p.locator('#feel4 button', { hasText: '슬픔' }).click();

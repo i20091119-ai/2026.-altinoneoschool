@@ -133,7 +133,7 @@
   $('saveA').onclick = () => {
     exp[expSpeed] = { p: rowOf(expSpeed).p, a: aDraft };
     kit.store.set('exp', exp); runPhase = 'idle';
-    kit.dot.number(aDraft); kit.signal('success');
+    kit.signal('success'); kit.dot.number(aDraft);   // 신호(✓)를 먼저, 숫자가 남게
     const next = EXP_SPEEDS.find(s => rowOf(s).a == null);
     if (next != null) { expSpeed = next; kit.store.set('expSpeed', next); pDraft = 5; }
     renderExp();

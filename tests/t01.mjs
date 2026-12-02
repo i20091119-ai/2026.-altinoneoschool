@@ -40,6 +40,10 @@ ok('깨우기 버튼이 켜짐', !(await p.isDisabled('#wakeBtn')));
 await p.click('#wakeBtn'); await p.waitForTimeout(2800);
 ok('깨우면 눈 뜬 얼굴(화면 미리보기 2~4행 불 켜짐)', await p.evaluate(() => {
   const c = document.getElementById('face').children; return c[8 + 1].classList.contains('on') && c[24 + 1].classList.contains('on'); }));
+const dotRows = () => p.evaluate(() => Array.from(window.__txFrames[window.__txFrames.length - 1].slice(10, 19)).join(','));
+const afterWake = await dotRows();
+await p.evaluate(() => window.__altinoKit.dot.bytes([0x00, 0x66, 0x66, 0x66, 0x00, 0x00, 0x18, 0x00])); await p.waitForTimeout(150);
+ok('깨운 뒤 로봇 도트에도 뜬 눈이 남음(신호 ✓ 가 덮지 않음)', afterWake === await dotRows(), afterWake);
 ok('깨운 뒤 3번 할 일도 완료', await p.evaluate(() => document.getElementById('todo3').classList.contains('done')));
 ok('깨운 기록 저장', (await store('altino.t01.woke')) === true);
 ok('깨우는 동안 바퀴는 움직이지 않음', (await p.evaluate(() => window.__tx.every(v => v === 0))));
@@ -86,6 +90,9 @@ const ids = ['stop', 'face', 'song', 'signal', 'hand'];
 for (const id of ids.slice(0, 4)) { await p.click(`#cando [data-id="${id}"]`); await p.waitForTimeout(60); }
 ok('네 개만 찾으면 아직 꺼짐', await p.isDisabled('#pledgeOpen'));
 await p.click('#cando [data-id="hand"]'); await p.click('#cando [data-id="hand"]'); await p.waitForTimeout(100);
+const noMint = () => p.evaluate(() => !document.querySelector('#cando button.locked.can'));
+const mint1 = await noMint(); await p.click('#cando [data-id="stop"]'); await p.waitForTimeout(60);
+ok('잠긴 카드는 여러 번 눌러도 민트색(can)이 되지 않음', mint1 && await noMint());
 ok('찾은 것은 중복 없이 저장', (await store('altino.t01.found')).length === 5, JSON.stringify(await store('altino.t01.found')));
 ok('잠긴 카드에 배울 차시가 보임', (await p.textContent('#cando [data-id="face"]')).includes('5–6차시'));
 ok('다섯 개를 찾고 앞뒤로 움직여 봤으면 입학 약속 버튼이 켜짐', !(await p.isDisabled('#pledgeOpen')));
